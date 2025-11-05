@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Cadastro de Pedido</title>
+  <link rel="stylesheet" href="style.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+  <header>
+    <div class="topnav">
+      <h1><a href="./index.html">🍕 Pizzaria Sistema</a></h1>
+      <nav>
+        <div class="nav-item">
+          <a href="#">Cliente ▾</a>
+          <ul class="submenu">
+            <li><a href="./cliente/criarCliente.html">Criar Cliente</a></li>
+            <li><a href="./cliente/procurarCliente.html">Procurar Cliente</a></li>
+            <li><a href="./cliente/alterarCliente.html">Alterar Cliente</a></li>
+            <li><a href="./cliente/excluirCliente.html">Excluir Cliente</a></li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="#">Pizza ▾</a>
+          <ul class="submenu">
+            <li><a href="./pizza/criarPizza.html">Criar Pizza</a></li>
+            <li><a href="./pizza/alterarPizza.html">Alterar Pizza</a></li>
+            <li><a href="./pizza/excluirPizza.html">Excluir Pizza</a></li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="#">Pedidos ▾</a>
+          <ul class="submenu">
+            <li><a href="./cadastropedido.html">Cadastro de Pedido</a></li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="#">Consultas ▾</a>
+          <ul class="submenu">
+            <li><a href="./consulta/consultaPizza.html">Catalogo de pizzas</a></li>
+            <li><a href="./consulta/consultaAtendimento.html">Pedidos em Atendimento</a></li>
+            <li><a href="./consulta/consultaAtendidos.html">Pedidos Atendidos</a></li>
+            <li><a href="./consulta/consultaHistorico.html">Histórico Cliente</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <div class="input-container">
+    <label for="clientePesquisa">Pesquisar Cliente (Nome ou Telefone):</label>
+    <input type="text" id="clientePesquisa" placeholder="Digite o nome ou telefone">
+    <button id="btnPesquisar">Pesquisar</button>
+  </div>
+
+  <div id="clientesResultados"></div>
+
+  <div id="pedidoContainer" class="pedido-container" style="display:none;">
+    <h3>Escolha a Pizza e Quantidade</h3>
+    <form id="pedidoForm">
+      <div class="input-container">
+        <label for="pizza">Escolha a Pizza:</label>
+        <select id="pizza" required></select>
+      </div>
+      <div class="input-container">
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" value="1" min="1" required>
+      </div>
+      <div class="input-container">
+        <label for="pagamento">Forma de Pagamento:</label>
+        <select id="pagamento" required>
+          <option value="1">Dinheiro</option>
+          <option value="2">Cartão</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <strong>Valor Total: R$ <span id="valorTotal">0.00</span></strong>
+      </div>
+      <div id="cartaoPagamento" style="display:none;">
+        <label for="numeroCartao">Número do Cartão:</label>
+        <input type="text" id="numeroCartao" placeholder="XXXX-XXXX-XXXX-XXXX">
+      </div>
+      <button type="submit">Finalizar Pedido</button>
+    </form>
+
+    <button id="finalizarEntregaBtn" style="display:none;">Marcar como Entregue</button>
+    <div id="statusPedido" class="status"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Pizzaria Sistema - Todos os direitos reservados 🍕</p>
+    <p>Desenvolvido por Alunos</p>
+  </footer>
+
+  <script>
+    const API_URL = 'http://localhost:3000';
+
+    fetch(`${API_URL}/pedido/pizzas`)
+      .then(r => r.json())
+      .then(pizzas => {
+        const sel = document.getElementById('pizza');
+        pizzas.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.IdPizza;
+          opt.dataset.preco = p.PrecoPizza;
+          opt.textContent = `${p.NomePizza} – R$ ${p.PrecoPizza.toFixed(2)}`;
+          sel.appendChild(opt);
+        });
+        atualizarValorTotal();
+      });
+
+    function atualizarValorTotal() {
+      const sel = document.getElementById('pizza');
+      const qtd = parseInt(document.getElementById('quantidade').value, 10);
+      const preco = parseFloat(sel.selectedOptions[0].dataset.preco || 0);
+      document.getElementById('valorTotal').textContent = (preco * qtd).toFixed(2);
+    }
+
+    function exibirCampoCartao(v) {
+      document.getElementById('cartaoPagamento').style.display = v === '2' ? 'block' : 'none';
+    }
+
+    function limparFormularioPedido() {
+      document.getElementById('clientePesquisa').value = '';
+      document.getElementById('clientesResultados').innerHTML = '';
+      document.getElementById('pedidoForm').reset();
+      document.getElementById('pedidoContainer').style.display = 'none';
+      document.getElementById('cartaoPagamento').style.display = 'none';
+      document.getElementById('valorTotal').textContent = '0.00';
+      document.getElementById('finalizarEntregaBtn').style.display = 'none';
+      document.getElementById('statusPedido').textContent = '';
+    }
+
+
+    document.getElementById('btnPesquisar').onclick = () => {
+      const term = document.getElementById('clientePesquisa').value;
+      fetch(`${API_URL}/pesquisarCliente?nomeTelefone=${term}`)
+        .then(r => r.json())
+        .then(clientes => {
+          const div = document.getElementById('clientesResultados');
+          div.innerHTML = '';
+          if (!clientes.length) {
+            div.textContent = 'Nenhum cliente encontrado.';
+            return;
+          }
+          clientes.forEach(c => {
+            const bloco = document.createElement('div');
+            bloco.classList.add('cliente-card');
+            bloco.innerHTML = `
+              <p><strong>Nome: </strong>${c.NomeCliente}</p>
+              <p><strong>Endereço:</strong> ${c.EnderecoCliente}</p>
+              <button data-id="${c.IdCliente}">Selecionar Cliente</button>
+            `;
+            bloco.querySelector('button').onclick = () => abrirPedido(c.IdCliente);
+            div.appendChild(bloco);
+          });
+        });
+    };
+
+
+    function abrirPedido(clienteId) {
+      document.getElementById('pedidoContainer').style.display = 'block';
+      const form = document.getElementById('pedidoForm');
+
+      form.onsubmit = async ev => {
+        ev.preventDefault();
+        const pizza = form.pizza.value;
+        const quantidade = parseInt(form.quantidade.value, 10);
+        const pagamento = form.pagamento.value;
+        const total = parseFloat(document.getElementById('valorTotal').textContent);
+
+        let numeroCartao = null;
+        let saldoRestante = null;
+
+        if (pagamento === '2') {
+          numeroCartao = form.numeroCartao.value;
+          const resp = await fetch('http://localhost:3000/comprar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ numeroCartao, valorCompra: total })
+          });
+          const data = await resp.json();
+
+          if (!data.mensagemCompra || data.mensagemCompra.mensagem !== 'Compra aprovada') {
+            return alert('Cartão recusado: ' + (data.mensagemCompra?.mensagem || 'Erro na compra'));
+          }
+
+          saldoRestante = data.saldoAtual.saldo;
+        }
+
+        fetch(`${API_URL}/pedido/cadastrar`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cliente: clienteId, pizza, quantidade, pagamento, total, numeroCartao })
+        })
+          .then(r => r.json())
+          .then(data => {
+            const status = pagamento == 2
+              ? 'Pedido pago e em preparação'
+              : 'Pedido feito aguardando pagamento';
+            document.getElementById('statusPedido').textContent = status;
+
+            const btn = document.getElementById('finalizarEntregaBtn');
+            btn.dataset.pedido = data.pedidoId;
+            btn.style.display = 'block';
+
+            let msg = 'Pedido realizado com sucesso!';
+            if (saldoRestante !== null) {
+              msg += `\nCompra aprovada. Saldo restante do cartão: R$ ${saldoRestante.toFixed(2)}`;
+            }
+            alert(msg);
+          })
+          .catch(() => alert('Erro ao cadastrar pedido.'));
+      };
+    }
+
+
+    document.getElementById('pizza').onchange = atualizarValorTotal;
+    document.getElementById('quantidade').oninput = atualizarValorTotal;
+    document.getElementById('pagamento').onchange = ev => exibirCampoCartao(ev.target.value);
+
+    document.getElementById('finalizarEntregaBtn').onclick = function () {
+      const pedidoId = this.dataset.pedido;
+      const statusFinal = 'Pedido atendido e entregue';
+
+      fetch(`${API_URL}/alterarStatus`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pedidoId, status: statusFinal })
+      })
+        .then(r => r.json())
+        .then(() => {
+          document.getElementById('statusPedido').textContent = statusFinal;
+          this.style.display = 'none';
+          setTimeout(limparFormularioPedido, 2000);
+        })
+        .catch(() => console.error('Falha ao alterar status.'));
+    };
+  </script>
+
+</body>
+
+</html>

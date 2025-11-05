@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Pizzaria - Navegação</title>
+  <link rel="stylesheet" href="style.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+  <header>
+    <div class="topnav">
+      <h1><a href="./index.html">🍕 Pizzaria Sistema</a></h1>
+      <nav>
+        <div class="nav-item">
+          <a href="#">Cliente ▾</a>
+          <ul class="submenu">
+            <li><a href="./cliente/criarCliente.html">Criar Cliente</a></li>
+            <li><a href="./cliente/procurarCliente.html">Procurar Cliente</a></li>
+            <li><a href="./cliente/alterarCliente.html">Alterar Cliente</a></li>
+            <li><a href="./cliente/excluirCliente.html">Excluir Cliente</a></li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="#">Pizza ▾</a>
+          <ul class="submenu">
+            <li><a href="./pizza/criarPizza.html">Criar Pizza</a></li>
+            <li><a href="./pizza/alterarPizza.html">Alterar Pizza</a></li>
+            <li><a href="./pizza/excluirPizza.html">Excluir Pizza</a></li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="#">Pedidos ▾</a>
+          <ul class="submenu">
+            <li><a href="./cadastropedido.html">Cadastro de Pedido</a></li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="#">Consultas ▾</a>
+          <ul class="submenu">
+            <li><a href="./consulta/consultaPizza.html">Catalogo de pizzas</a></li>
+            <li><a href="./consulta/consultaAtendimento.html">Pedidos em Atendimento</a></li>
+            <li><a href="./consulta/consultaAtendidos.html">Pedidos Atendidos</a></li>
+            <li><a href="./consulta/consultaHistorico.html">Histórico Cliente</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+  
+  <h2 id="cliente">Cliente</h2>
+  <div class="card-container">
+    <div class="card">
+      <a href="cliente/criarCliente.html">
+        <p><i class='bx bxs-user-plus'></i></p>
+        <h3>Criar Cliente</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="cliente/procurarCliente.html">
+        <p><i class='bx bxs-user' ></i></p>
+        <h3>Procurar Cliente</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="cliente/alterarCliente.html">
+        <p><i class='bx bxs-user-detail' ></i></p>
+        <h3>Alterar Cliente</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="cliente/excluirCliente.html">
+        <p><i class='bx bx-user-x' ></i></p>
+        <h3>Excluir Cliente</h3>
+      </a>
+    </div>
+  </div>
+
+  <h2 id="pizza">Pizza</h2>
+  <div class="card-container">
+    <div class="card">
+      <a href="pizza/criarPizza.html">
+        <p>➕🍕</p>
+        <h3>Criar Pizza</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="pizza/alterarPizza.html">
+        <p>✏️🍕</p>
+        <h3>Alterar Pizza</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="pizza/excluirPizza.html">
+        <p>🗑️🍕</p>
+        <h3>Excluir Pizza</h3>
+      </a>
+    </div>
+  </div>
+
+  <h2 id="pedido">Pedido</h2>
+  <div class="card-container">
+    <div class="card">
+      <a href="./cadastroPedido.html">
+        <p><i class='bx bxs-cart'></i></p>
+        <h3>Cadastro de Pedido</h3>
+      </a>
+    </div>
+  </div>
+
+  <h2 id="consulta">Consulta</h2>
+  <div class="card-container">
+    <div class="card">
+      <a href="consulta/consultaPizza.html">
+        <p>🔍🍕</p>
+        <h3>Consulta Pizzas</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="consulta/consultaAtendimento.html">
+        <p>🔍🛒</p>
+        <h3>Pedidos em Atendimento</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="consulta/consultaAtendidos.html">
+        <p>✅🛒</p>
+        <h3>Pedidos Atendidos</h3>
+      </a>
+    </div>
+    <div class="card">
+      <a href="consulta/consultaHistorico.html">
+        <p>📊👥</p>
+        <h3>Histórico Cliente</h3>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Pizzaria Sistema - Todos os direitos reservados 🍕</p>
+    <p>Desenvolvido por Alunos</p>
+  </footer>
+
+</body>
+
+</html>

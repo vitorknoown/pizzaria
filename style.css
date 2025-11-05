@@ -1,0 +1,456 @@
+/* #region grobal*/
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 5px;
+  padding: 0;
+  background: linear-gradient(135deg, #fff9f5 0%, #fff0e6 100%);
+  color: #2c3e50;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+html, body {
+  height: 100%;
+  margin: 0; padding: 0;
+}
+/* #endregion */
+
+/* #region Links */
+a {
+  text-decoration: none;
+  color: white
+}
+
+h3 {
+  color: #f77f00;
+  margin-top: 30px;
+  font-size: 24px;
+  text-align: center;
+}
+
+h2 {
+  max-width: 1100px;
+  margin: 60px auto 10px;
+  padding: 0 15em;
+  font-size: 1.8em;
+  color: #d62828;
+  border-bottom: 3px solid #fcbf49;
+  padding-bottom: 5px;
+}
+/* #endregion */
+
+/* #region Formularios e Inputs */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 2px solid #f77f00;
+  border-radius: 8px;
+  font-size: 1em;
+  background-color: #fffefa;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: #d62828;
+  box-shadow: 0 0 5px rgba(214, 40, 40, 0.4);
+  outline: none;
+}
+
+.input-container, 
+.form-container, 
+form {
+  background-color: #fff0e6;
+  padding: 20px;
+  border: 2px dashed #fcbf49;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(255, 191, 73, 0.3);
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.input-container, 
+.form-container, 
+form {
+  max-width: 800px;
+  width: 90%;
+}
+/* #endregion */
+
+/* #region botões */
+button {
+  background: linear-gradient(to right, #d62828, #f77f00);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.3s ease-in-out;
+  display: inline-block;
+  margin: 10px auto;
+}
+
+button:hover {
+  background: linear-gradient(to right, #a61e24, #e07000);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.button-container {
+  text-align: center;
+}
+
+#listarButton {
+  display: block;
+  margin: 20px auto;
+  background: linear-gradient(to right, #d62828, #f77f00);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+#listarButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+/* #endregion */
+
+/* #region Status & Mensagem */
+#statusPedido {
+  margin-top: 25px;
+  padding: 12px 15px;
+  background-color: #caffbf;
+  border-left: 8px solid #38b000;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #1b4332;
+  box-shadow: 0 2px 6px rgba(56, 176, 0, 0.2);
+  max-width: 600px;
+  margin: 20px auto;
+}
+/* #endregion */
+
+/* #region Listas e Grids */
+#carrinhoLista,
+#pedidoLista,
+#listaProcurar,
+#clientesResultados,
+#pedidoListaPizza,
+#pedidoAtendimento,
+#pedidoAtendidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 20px auto;
+  max-width: 1000px;
+}
+
+#clientesResultados,
+#pedidoListaPizza {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  max-width: 900px;
+}
+
+#clientesResultados {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+#clientesResultados .cliente-card {
+  background: #fffaf4;
+  border: 2px solid #f77f00;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  margin: 8px 0;
+  width: 30%;
+  max-width: 400px;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+/* #endregion */
+
+/* #region Cards */
+.cliente-card,
+.pizza-card,
+.pedido-card,
+#pedidoLista li,
+#listaProcurar li,
+#carrinhoLista li {
+  background: #fffaf4;
+  border: 2px solid #f77f00;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.cliente-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #fcbf49;
+}
+
+.pizza-card img {
+  margin-top: 10px;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cliente-card:hover,
+.pizza-card:hover,
+.pedido-card:hover,
+#pedidoLista li:hover,
+#listaProcurar li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.cliente-card p,
+.pizza-card p,
+.pedido-card p,
+#pedidoLista li p,
+#listaProcurar li p,
+#carrinhoLista li {
+  margin: 6px 0;
+  font-size: 0.95em;
+  color: #2c3e50;
+}
+
+.cliente-card p,
+#carrinhoLista li {
+  font-weight: bold;
+}
+
+.pizza-card h3,
+.pedido-card h3,
+#pedidoLista li h4,
+#listaProcurar li h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.1em;
+  color: #d62828;
+}
+
+#carrinhoLista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 8px solid #e74c3c;
+  border-radius: 6px;
+}
+
+#carrinhoLista button {
+  background: transparent;
+  color: #d62828;
+  border: none;
+  font-size: 0.9em;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+#carrinhoLista button:hover {
+  background: #ffe6e6;
+}
+
+#carrinhoTotal {
+  text-align: center;
+  font-size: 1.2em;
+  color: #2c3e50;
+  margin-bottom: 40px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 0 20px;
+}
+
+.card {
+  background: #fff0e6;
+  border: 2px solid #fcbf49;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card p {
+  font-size: 2.5em;
+  margin: 0 0 10px;
+}
+
+.card p i{
+  font-size: 2.5em;
+  margin: 0 0 10px;
+
+  align-items: center;
+  display: flex;
+  color: rgb(223, 98, 40);
+  justify-content: space-evenly;
+  
+}
+
+
+.card h3 {
+  margin: 0;
+  color: #f77f00;
+  font-size: 1.2em;
+}
+/* #endregion */
+
+/* #region Topbar e Navegação */
+header {
+  background: linear-gradient(to right, #f77f00, #d62828);
+  padding: 10px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.topnav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 30px;
+}
+
+.topnav h1 {
+  flex: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 1.8em;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px #00000055;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item>a {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+  transition: background 0.3s;
+}
+
+.nav-item>a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 60%;
+  background: #ffe8d6;
+  border-radius: 6px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 40;
+  list-style: none;
+  padding: 0;
+}
+
+.submenu li a {
+  display: block;
+  padding: 10px 14px;
+  color: #f77f00;
+  text-decoration: none;
+  border-bottom: 1px solid #fcbf49;
+  transition: background 0.3s;
+}
+
+.submenu li:last-child a {
+  border-bottom: none;
+}
+
+.submenu li a:hover {
+  background: #fff0e6;
+}
+
+.nav-item:hover .submenu {
+  display: block;
+}
+/* #endregion */
+
+/* #region Layout e Estrutura */
+main {
+  flex: 1;
+}
+
+footer {
+  background: linear-gradient(to right, #d62828, #f77f00);
+  color: #fff;
+  text-align: center;
+  padding: 15px 10px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 0 -3px 10px rgba(0,0,0,0.2);
+  margin-top: auto;
+}
+
+footer p {
+  margin: 5px 0;
+  font-size: 0.95em;
+}
+
+.pedido-container {
+  display: none;
+  max-width: 100%;
+  margin: auto 10em;
+}
+
+.deletar {
+  height: 70vh;
+}
+/* #endregion */
